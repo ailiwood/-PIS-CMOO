@@ -1,0 +1,8 @@
+Variable,Description,Unit,Data_Min,Data_Max,Opt_Min,Opt_Max,SHAP_Rank,SHAP_Val,Correlation,Monotonicity
+WCR,Water-Cement Ratio,-,1.76561678163452,3.68872484942076,1.76561678163452,3.67929517062948,2.0,0.0316,0.0556,non_monotonic
+GP,Grouting Pressure,MPa,0.0337817195156171,3.5,0.08127325989853829,3.5,1.0,0.0411,-0.2499,negative
+UIV,Unit Injection Volume,L/m,56.4777609807649,1661.61120195943,56.4777609807649,1560.2812213308691,12.0,0.0021,-0.0603,negative
+time,Grouting Time,h,1.17,22.21,1.2536,16.037199999999963,15.0,0.0019,0.0232,positive
+slurry_conc,Slurry Concentration,%,65.0,78.0,65.0,78.0,,,,unknown
+cement_sand_ratio,Cement-Sand Ratio,-,0.1,0.25,0.1,0.25,,,,unknown
+early_strength_agent,Early Strength Agent,kg/m,0.3,8.5,0.3,8.5,,,,unknown

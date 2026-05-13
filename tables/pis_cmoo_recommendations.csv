@@ -1,0 +1,4 @@
+Scenario,WCR,GP,UIV,time,slurry_conc,cement_sand_ratio,early_strength_agent,delta_WP_pred,cost_pred,time_pred
+shallow,0.6,0.6729,56.5527,5.0,76.6148,0.1538,7.1252,16.16,5041.0,3.96
+medium,0.6,0.3199,56.5025,5.0,76.5088,0.2235,0.4117,19.94,4837.0,4.98
+deep,0.6305,0.5554,56.7533,5.8712,77.8674,0.2254,0.4428,27.71,4851.0,5.85

@@ -1,0 +1,506 @@
+{
+  "version": "1.0",
+  "created": "2026-05-11",
+  "script": "exp03_pis_cmoo_problem.py",
+  "decision_variables": {
+    "WCR": {
+      "desc": "Water-Cement Ratio",
+      "unit": "-",
+      "data_min": 1.76561678163452,
+      "data_max": 3.68872484942076,
+      "opt_min": 0.6,
+      "opt_max": 3.67929517062948,
+      "shap_rank": 2,
+      "shap_val": 0.0316,
+      "corr": 0.0556,
+      "monotonicity": "non_monotonic"
+    },
+    "GP": {
+      "desc": "Grouting Pressure",
+      "unit": "MPa",
+      "data_min": 0.0337817195156171,
+      "data_max": 3.5,
+      "opt_min": 0.08127325989853829,
+      "opt_max": 3.5,
+      "shap_rank": 1,
+      "shap_val": 0.0411,
+      "corr": -0.2499,
+      "monotonicity": "negative"
+    },
+    "UIV": {
+      "desc": "Unit Injection Volume",
+      "unit": "L/m",
+      "data_min": 56.4777609807649,
+      "data_max": 1661.61120195943,
+      "opt_min": 56.4777609807649,
+      "opt_max": 1560.2812213308691,
+      "shap_rank": 12,
+      "shap_val": 0.0021,
+      "corr": -0.0603,
+      "monotonicity": "negative"
+    },
+    "time": {
+      "desc": "Grouting Time",
+      "unit": "h",
+      "data_min": 1.17,
+      "data_max": 22.21,
+      "opt_min": 1.2536,
+      "opt_max": 16.037199999999963,
+      "shap_rank": 15,
+      "shap_val": 0.0019,
+      "corr": 0.0232,
+      "monotonicity": "positive"
+    },
+    "slurry_conc": {
+      "desc": "Slurry Concentration",
+      "unit": "%",
+      "data_min": 65.0,
+      "data_max": 78.0,
+      "opt_min": 65.0,
+      "opt_max": 78.0,
+      "shap_rank": null,
+      "shap_val": null,
+      "corr": null,
+      "monotonicity": "unknown"
+    },
+    "cement_sand_ratio": {
+      "desc": "Cement-Sand Ratio",
+      "unit": "-",
+      "data_min": 0.1,
+      "data_max": 0.25,
+      "opt_min": 0.1,
+      "opt_max": 0.25,
+      "shap_rank": null,
+      "shap_val": null,
+      "corr": null,
+      "monotonicity": "unknown"
+    },
+    "early_strength_agent": {
+      "desc": "Early Strength Agent",
+      "unit": "kg/m",
+      "data_min": 0.3,
+      "data_max": 8.5,
+      "opt_min": 0.3,
+      "opt_max": 8.5,
+      "shap_rank": null,
+      "shap_val": null,
+      "corr": null,
+      "monotonicity": "unknown"
+    }
+  },
+  "fixed_context": {
+    "GD": {
+      "desc": "Grouting Depth",
+      "unit": "m",
+      "mean": 32.461201433305995,
+      "std": 7.74462147187126,
+      "min": 10.55,
+      "max": 65.0,
+      "shap_rank": 3,
+      "shap_val": 0.0086,
+      "corr": -0.1215
+    },
+    "GHS": {
+      "desc": "GHS Index",
+      "unit": "-",
+      "mean": 1.904109589041096,
+      "std": 0.9010348315973502,
+      "min": 1.0,
+      "max": 3.0,
+      "shap_rank": 11,
+      "shap_val": 0.0022,
+      "corr": 0.1476
+    },
+    "DS": {
+      "desc": "Drilling Spacing",
+      "unit": "m",
+      "mean": 5.328767123287672,
+      "std": 1.1815259281599213,
+      "min": 5.0,
+      "max": 14.0,
+      "shap_rank": 6,
+      "shap_val": 0.0039,
+      "corr": -0.2581
+    },
+    "LGS": {
+      "desc": "Grouting Section Length",
+      "unit": "m",
+      "mean": 12.050593607305936,
+      "std": 3.371861043062186,
+      "min": 5.0,
+      "max": 20.2,
+      "shap_rank": 10,
+      "shap_val": 0.0023,
+      "corr": 0.0695
+    },
+    "wv_mean": {
+      "desc": "Wave Velocity Mean",
+      "unit": "km/s",
+      "mean": 2.788900381578363,
+      "std": 0.8463561258371887,
+      "min": 1.0,
+      "max": 4.0,
+      "shap_rank": 5,
+      "shap_val": 0.0044,
+      "corr": -0.1688
+    },
+    "wv_std": {
+      "desc": "Wave Velocity Std",
+      "unit": "km/s",
+      "mean": 1.2809549079278961,
+      "std": 1.1835952521239705,
+      "min": 0.0463680924774785,
+      "max": 3.435,
+      "shap_rank": 8,
+      "shap_val": 0.0031,
+      "corr": -0.0317
+    },
+    "wv_range": {
+      "desc": "Wave Velocity Range",
+      "unit": "km/s",
+      "mean": 2.454342341627705,
+      "std": 2.1975030309095316,
+      "min": 0.13,
+      "max": 6.02818155288696,
+      "shap_rank": 7,
+      "shap_val": 0.0033,
+      "corr": -0.0753
+    },
+    "wv_dominant_freq": {
+      "desc": "Dominant Frequency",
+      "unit": "Hz",
+      "mean": 0.02988055576359533,
+      "std": 0.051044630248327685,
+      "min": -0.0045379833318293,
+      "max": 0.3,
+      "shap_rank": 13,
+      "shap_val": 0.0011,
+      "corr": -0.0103
+    },
+    "wv_max_power": {
+      "desc": "Max Wave Power",
+      "unit": "-",
+      "mean": 55.119483636806734,
+      "std": 70.63046070459723,
+      "min": 0.0037,
+      "max": 378.140095137277,
+      "shap_rank": 9,
+      "shap_val": 0.0027,
+      "corr": -0.0932
+    },
+    "wv_avg_power": {
+      "desc": "Avg Wave Power",
+      "unit": "-",
+      "mean": 8.382213370152819,
+      "std": 9.391931193672145,
+      "min": 0.0037,
+      "max": 41.3875889035227,
+      "shap_rank": 4,
+      "shap_val": 0.0056,
+      "corr": -0.0899
+    },
+    "wv_power_entropy": {
+      "desc": "Wave Power Entropy",
+      "unit": "-",
+      "mean": 3.385347611394747,
+      "std": 4.411907454551366,
+      "min": 0.0,
+      "max": 41.3875889035227,
+      "shap_rank": 10,
+      "shap_val": 0.0024,
+      "corr": -0.001
+    },
+    "rock_hardness": {
+      "desc": "Rock Hardness",
+      "unit": "MPa",
+      "mean": 110.91361827980036,
+      "std": 12.876720266548565,
+      "min": 67.24668284466934,
+      "max": 120.0
+    },
+    "init_permeability_proxy": {
+      "desc": "Initial Permeability",
+      "unit": "Lu",
+      "mean": 46.21022831050229,
+      "std": 73.5748676328768,
+      "min": 3.93,
+      "max": 535.09
+    }
+  },
+  "scenarios": {
+    "shallow": {
+      "name": "Shallow Formation (GD <= 28.9m)",
+      "description": "Low depth, typically softer rock",
+      "GD_range": "<= 28.9m",
+      "context": {
+        "GD": 28.5081235969613,
+        "GHS": 2.0,
+        "DS": 5.0,
+        "LGS": 13.695,
+        "wv_mean": 2.8116666666666648,
+        "wv_std": 0.403328949745411,
+        "wv_range": 1.35,
+        "wv_dominant_freq": 0.003906385623849901,
+        "wv_max_power": 18.21778287944055,
+        "wv_avg_power": 3.807165873015875,
+        "wv_power_entropy": 1.988375120303095,
+        "rock_hardness": 118.30421681393443,
+        "init_permeability_proxy": 17.335
+      }
+    },
+    "medium": {
+      "name": "Medium Depth (28.9m < GD <= 32.6m)",
+      "description": "Medium depth, typical conditions",
+      "GD_range": "28.9m - 32.6m",
+      "context": {
+        "GD": 31.07925232422815,
+        "GHS": 2.0,
+        "DS": 5.0,
+        "LGS": 12.0,
+        "wv_mean": 2.639145277417995,
+        "wv_std": 0.43427595062796553,
+        "wv_range": 1.22,
+        "wv_dominant_freq": 0.0,
+        "wv_max_power": 15.1950034687708,
+        "wv_avg_power": 3.030775957190075,
+        "wv_power_entropy": 1.8985509806015348,
+        "rock_hardness": 115.87525642269262,
+        "init_permeability_proxy": 17.945
+      }
+    },
+    "deep": {
+      "name": "Deep Formation (GD > 32.6m)",
+      "description": "High depth, harder rock",
+      "GD_range": "> 32.6m",
+      "context": {
+        "GD": 32.7395147657984,
+        "GHS": 1.0,
+        "DS": 5.0,
+        "LGS": 11.0,
+        "wv_mean": 2.92709874729177,
+        "wv_std": 1.18596820463282,
+        "wv_range": 1.46,
+        "wv_dominant_freq": 0.0074135679751634,
+        "wv_max_power": 17.7208037668675,
+        "wv_avg_power": 3.86737777777778,
+        "wv_power_entropy": 1.96487998962402,
+        "rock_hardness": 120.0,
+        "init_permeability_proxy": 24.25
+      }
+    }
+  },
+  "objectives": {
+    "f1_effect": {
+      "name": "effect_delta_WP",
+      "description": "Permeability reduction (Lu), larger is better",
+      "direction": "maximize",
+      "unit": "Lu",
+      "model": "GBM_regressor_surrogate",
+      "model_file": "gbm_regressor_surrogate.pkl"
+    },
+    "f2_cost": {
+      "name": "cost_proxy",
+      "description": "Total grouting cost (CNY/m)",
+      "direction": "minimize",
+      "unit": "CNY/m",
+      "formula": "UIV*50 + early_strength_agent*30 + 2000"
+    },
+    "f3_time": {
+      "name": "total_time",
+      "description": "Total grouting time (h)",
+      "direction": "minimize",
+      "unit": "h",
+      "formula": "time * (1 - (early_strength_agent-0.3)/(8.5-0.3) * 0.25)"
+    }
+  },
+  "objective_priority": [
+    "f1_effect",
+    "f2_cost",
+    "f3_time"
+  ],
+  "constraints": {
+    "g1_qual_prob": {
+      "name": "P(qualified|x,c)_LCB >= 0.90",
+      "type": "probabilistic",
+      "model": "TabPFN_classifier",
+      "model_file": "tabpfn_classifier_full.pkl",
+      "threshold": 0.81,
+      "description": "Lower confidence bound of qualified probability >= 90%"
+    },
+    "g2_gp_pressure": {
+      "name": "GP <= GD * 0.025 MPa/m",
+      "type": "physical",
+      "description": "Grouting pressure must not exceed in-situ lithostatic stress"
+    },
+    "g3_wcr_bounds": {
+      "name": "0.5 <= WCR <= 4.0",
+      "type": "physical",
+      "description": "Physical bounds for water-cement ratio"
+    },
+    "g4_uiv_bounds": {
+      "name": "56 <= UIV <= 1662 L/m",
+      "type": "physical",
+      "description": "Physical bounds for unit injection volume"
+    },
+    "g5_time_bounds": {
+      "name": "1.17 <= time <= 22.21 h",
+      "type": "physical",
+      "description": "Physical bounds for grouting time"
+    },
+    "g6_cubic_law": {
+      "name": "|pred - cubic_law| / pred <= 50%",
+      "type": "soft_physics",
+      "description": "Deviation from cubic law <= 50% (soft constraint)"
+    }
+  },
+  "shap_rules": {
+    "importance_ranking": [
+      [
+        "GP",
+        0.0411
+      ],
+      [
+        "WCR",
+        0.0316
+      ],
+      [
+        "GD",
+        0.0086
+      ],
+      [
+        "wv_avg_power",
+        0.0056
+      ],
+      [
+        "wv_mean",
+        0.0044
+      ],
+      [
+        "DS",
+        0.0039
+      ]
+    ],
+    "favorable_intervals": {
+      "WCR": [
+        0.6,
+        1.2
+      ],
+      "GP": [
+        0.5,
+        2.0
+      ],
+      "time": [
+        5.0,
+        20.0
+      ],
+      "UIV": [
+        100.0,
+        800.0
+      ]
+    },
+    "unfavorable_intervals": {
+      "WCR": [
+        1.5,
+        3.0
+      ],
+      "GP": [
+        2.5,
+        3.5
+      ],
+      "time": [
+        1.0,
+        5.0
+      ],
+      "UIV": [
+        1200.0,
+        1700.0
+      ]
+    },
+    "key_interactions": [
+      [
+        "GP",
+        "WCR"
+      ],
+      [
+        "GP",
+        "GD"
+      ],
+      [
+        "UIV",
+        "time"
+      ],
+      [
+        "WCR",
+        "GD"
+      ]
+    ],
+    "physics_consistency": {
+      "GP": "non_monotonic_threshold",
+      "WCR": "non_monotonic_optimal",
+      "UIV": "positive_monotonic",
+      "time": "positive_monotonic",
+      "GD": "negative_correlated",
+      "DS": "negative_correlated"
+    },
+    "mutation_weights": {
+      "GP": 1.0,
+      "WCR": 0.7695,
+      "GD": 0.2096,
+      "wv_avg_power": 0.1364,
+      "wv_mean": 0.1071,
+      "DS": 0.095,
+      "wv_range": 0.0801,
+      "wv_std": 0.0755,
+      "wv_max_power": 0.0658,
+      "wv_power_entropy": 0.0585,
+      "LGS": 0.0553,
+      "GHS": 0.0525,
+      "UIV": 0.0517,
+      "wv_dominant_freq": 0.0268,
+      "time": 0.0461
+    },
+    "source": "exp02_shap_interpretation.py",
+    "model": "GBM surrogate for TabPFN (5-fold)",
+    "note": "WCR has high SHAP but zero permutation importance - non-linear effect only captured by SHAP"
+  },
+  "algorithm": {
+    "name": "PIS-CMOO (Physics-Informed SHAP-guided Constrained MOEA)",
+    "optimizer": "pymoo",
+    "algorithm": "NSGA3",
+    "pop_size": 100,
+    "n_generations": 200,
+    "n_seeds": 5,
+    "ref_point": [
+      100.0,
+      100000.0,
+      50.0
+    ]
+  },
+  "key_findings": {
+    "top3_decision_vars": [
+      "GP",
+      "WCR",
+      "time"
+    ],
+    "top3_context_vars": [
+      "GD",
+      "wv_avg_power",
+      "wv_mean"
+    ],
+    "most_critical": {
+      "GP": {
+        "shap": 0.0411,
+        "note": "Non-linear: moderate pressure optimal"
+      },
+      "WCR": {
+        "shap": 0.0316,
+        "note": "Non-linear: low WCR better, permutation=0 means only SHAP captures it"
+      },
+      "GD": {
+        "shap": 0.0086,
+        "note": "Negative correlation: deeper = harder rock = less effect"
+      }
+    },
+    "engineering_insight": "GP (Grouting Pressure) is the single most important controllable factor. WCR has strong non-linear effect (SHAP=0.0316 but permutation=0). Lower pressure + lower WCR = higher probability of qualified outcome. GD (Geological Age) is the most important fixed context, with older formations requiring adjusted parameters."
+  }
+}

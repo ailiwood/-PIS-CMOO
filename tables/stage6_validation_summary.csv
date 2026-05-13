@@ -1,0 +1,5 @@
+Scenario,WCR,GP,UIV,time,LOBO_R2,LOBO_RMSE,LOBO_MAE,LOBO_AUC,LOBO_PR_AUC_cls,LOBO_MCC,Top_Sensitive_Param,Top_Sensitive_Pct,Total_Output_Variance,Output_CV,Constraints_All_Pass,g1_prob_qualified_pass,g2_GP_pressure_pass,g3_WCR_bounds_pass,g4_UIV_bounds_pass,g5_time_bounds_pass,g6_cubic_law_pass,SHAP_WCR_favorable,SHAP_GP_favorable,LOBO_R2_mean,LOBO_R2_std,LOBO_AUC_mean,LOBO_AUC_std,LOBO_MCC_mean,Overall_Constraint_Pass_Rate,All_Scenarios_Pass_Constraints,LOBO_R2_threshold,LOBO_R2_passes,LOBO_AUC_threshold,LOBO_AUC_passes
+shallow,0.6,0.6729,56.5527,5.0,0.9085,18.96,3.17,0.9385,0.994,0.2543,time,39.75,1.6136,0.0786,False,True,True,True,True,True,False,True,True,,,,,,,,,,,
+medium,0.6,0.3199,56.5025,5.0,0.9249,18.1,5.18,0.9493,0.9957,0.4627,GP,92.31,9.9916,0.1585,False,True,True,True,True,True,False,True,False,,,,,,,,,,,
+deep,0.6305,0.5554,56.7533,5.8712,0.9644,15.8,8.09,0.881,0.9865,0.2303,early_strength_agent,84.76,8.2876,0.1039,False,True,True,True,True,True,False,True,True,,,,,,,,,,,
+AGGREGATE,,,,,,,,,,,,,,,,,,,,,,,,0.9326,0.0235,0.9229,0.03,0.3158,0.7667,False,0.6,True,0.7,True
